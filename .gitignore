@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Builds
+.next/
+frontend/.next/
+backend/dist/
+out/
+*.tsbuildinfo
+
+# Environments & secrets
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Testing
+coverage/
+frontend/playwright-report/
+frontend/test-results/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
