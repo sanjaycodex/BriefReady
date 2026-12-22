@@ -113,7 +113,7 @@ export function InputCard({
           >
             <span className="inline-flex items-center gap-1.5">
               <Lock className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" aria-hidden="true" />
-              Your text is stored only when you click Save. You can delete a saved brief at any time.
+              Your text is processed locally in your session and never stored.
             </span>
             <span className="hidden text-slate-400 dark:text-slate-500 sm:inline">
               Press Ctrl+Enter (Cmd+Enter) to analyse

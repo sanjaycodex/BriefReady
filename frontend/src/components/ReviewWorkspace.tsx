@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useState, type RefObject } from "react";
-import { Download, FileCode2 } from "lucide-react";
+import { Download, FileCode2, FileText, FileType } from "lucide-react";
 import { FindingsPanel } from "@/components/FindingsPanel";
 import { OriginalTextPanel } from "@/components/OriginalTextPanel";
 import { SummaryStats } from "@/components/SummaryStats";
 import { WorkspaceTabs } from "@/components/WorkspaceTabs";
+import {
+  downloadDocxFile,
+  downloadPdfFile,
+} from "@/lib/export/documents";
 import {
   downloadMarkdownFile,
   exportToMarkdown,
@@ -64,15 +68,19 @@ export function ReviewWorkspace({
     setActiveFindingId((prev) => (prev === finding.id ? null : finding.id));
   }
 
-  function buildMarkdown(): string {
-    return exportToMarkdown({
+  function getExportInput() {
+    return {
       title,
       originalText,
       findings,
       briefText,
       checklistText,
       questions,
-    });
+    };
+  }
+
+  function buildMarkdown(): string {
+    return exportToMarkdown(getExportInput());
   }
 
   async function handleCopyMarkdown() {
@@ -96,6 +104,24 @@ export function ReviewWorkspace({
   function handleDownloadMarkdown() {
     downloadMarkdownFile(buildMarkdown(), "briefready-brief.md");
     onNotify("success", "Downloaded briefready-brief.md.");
+  }
+
+  async function handleDownloadDocx() {
+    try {
+      await downloadDocxFile(getExportInput(), "briefready-brief.docx");
+      onNotify("success", "Downloaded briefready-brief.docx.");
+    } catch {
+      onNotify("error", "Could not generate DOCX file. Please try again.");
+    }
+  }
+
+  function handleDownloadPdf() {
+    try {
+      downloadPdfFile(getExportInput(), "briefready-brief.pdf");
+      onNotify("success", "Downloaded briefready-brief.pdf.");
+    } catch {
+      onNotify("error", "Could not generate PDF file. Please try again.");
+    }
   }
 
   const confirmedCount = findings.filter((f) => f.label === "confirmed").length;
@@ -125,10 +151,29 @@ export function ReviewWorkspace({
           <button
             type="button"
             onClick={handleDownloadMarkdown}
+            aria-label="Download .md"
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-sky-500/60 dark:hover:bg-slate-700"
           >
             <Download className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-            <span>Download .md</span>
+            <span>.md</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleDownloadDocx()}
+            aria-label="Download .docx"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-500/60 dark:hover:bg-slate-700"
+          >
+            <FileType className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span>.docx</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleDownloadPdf}
+            aria-label="Download .pdf"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-orange-500/60 dark:hover:bg-slate-700"
+          >
+            <FileText className="h-4 w-4 text-orange-600 dark:text-orange-400" aria-hidden="true" />
+            <span>.pdf</span>
           </button>
           {toolbarActions}
         </div>

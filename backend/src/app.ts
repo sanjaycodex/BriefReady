@@ -44,6 +44,7 @@ function getAllowedOrigins(): Set<string> {
   }
   if (process.env.NODE_ENV !== "production") {
     origins.add("http://localhost:3000");
+    origins.add("http://localhost:3001");
   }
   return origins;
 }
