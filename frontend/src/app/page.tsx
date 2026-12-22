@@ -220,10 +220,10 @@ export default function HomePage() {
           {isWakingUp && (
             <div
               aria-live="polite"
-              className="mt-4 flex items-center gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-medium text-indigo-900"
+              className="mt-4 flex items-center gap-2.5 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-200"
             >
               <Loader2
-                className="h-4 w-4 shrink-0 animate-spin text-indigo-600"
+                className="h-4 w-4 shrink-0 animate-spin text-teal-600 dark:text-teal-400"
                 aria-hidden="true"
               />
               <span>
@@ -237,11 +237,11 @@ export default function HomePage() {
             <div
               role="alert"
               aria-live="polite"
-              className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+              className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200"
             >
               <span className="inline-flex items-center gap-2 font-medium">
                 <AlertCircle
-                  className="h-4 w-4 shrink-0 text-rose-600"
+                  className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400"
                   aria-hidden="true"
                 />
                 {apiError}
@@ -250,7 +250,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => void runAnalysis(lastSubmittedText)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 dark:border-rose-500/50 dark:bg-slate-800 dark:text-rose-200 dark:hover:bg-slate-700"
                 >
                   <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Retry</span>
@@ -267,7 +267,7 @@ export default function HomePage() {
         {!isAnalyzing && result && (
           <div
             ref={resultsAnchorRef}
-            className="mx-auto max-w-6xl scroll-mt-20 space-y-6 px-4 py-8 sm:px-6 sm:py-10 lg:px-8"
+            className="mx-auto max-w-[1440px] scroll-mt-16 space-y-4 px-4 py-5 sm:px-6 lg:px-8"
           >
             <ReviewWorkspace
               originalText={result.originalText}
@@ -288,7 +288,7 @@ export default function HomePage() {
                   type="button"
                   onClick={() => void handleSave()}
                   disabled={isSaving || saveDisabledReason !== null}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-55"
+                  className="btn-gradient inline-flex min-h-[38px] items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-55"
                 >
                   {isSaving ? (
                     <Loader2
@@ -306,11 +306,11 @@ export default function HomePage() {
             {(saveDisabledReason || saveError || savedUrl) && (
               <section
                 aria-label="Save status"
-                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)] sm:p-5"
+                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)] sm:p-5 dark:border-slate-700/80 dark:bg-[#101924]"
               >
                 {saveDisabledReason && (
                   <p
-                    className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900"
+                    className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-200"
                     aria-live="polite"
                   >
                     {saveDisabledReason}
@@ -321,7 +321,7 @@ export default function HomePage() {
                   <p
                     role="alert"
                     aria-live="polite"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-900"
+                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200"
                   >
                     {saveError}
                   </p>
@@ -329,23 +329,23 @@ export default function HomePage() {
 
                 {savedUrl && (
                   <div
-                    className="space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4"
+                    className="space-y-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-500/40 dark:bg-emerald-500/10"
                     aria-live="polite"
                   >
-                    <p className="text-sm font-semibold text-emerald-950">
+                    <p className="text-sm font-semibold text-emerald-950 dark:text-emerald-200">
                       Brief saved. Anyone with this private link can view it.
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       <a
                         href={savedUrl}
-                        className="flex-1 break-all rounded-lg border border-emerald-200 bg-white px-3 py-2 text-xs font-medium text-indigo-700 hover:underline"
+                        className="flex-1 break-all rounded-lg border border-emerald-200 bg-white px-3 py-2 text-xs font-medium text-teal-700 hover:underline dark:border-emerald-500/30 dark:bg-[#090f16] dark:text-teal-300"
                       >
                         {savedUrl}
                       </a>
                       <button
                         type="button"
                         onClick={() => void handleCopyLink()}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 dark:border-emerald-500/40 dark:bg-slate-800 dark:text-emerald-200 dark:hover:bg-slate-700"
                       >
                         {linkCopied ? (
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />

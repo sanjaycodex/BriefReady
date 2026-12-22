@@ -10,7 +10,7 @@ interface OriginalTextPanelProps {
 }
 
 /**
- * Sticky panel displaying the ORIGINAL pasted text strictly as plain React text nodes
+ * Displays the ORIGINAL pasted text strictly as plain React text nodes
  * (never dangerouslySetInnerHTML). Highlights include background, underline, and a
  * single pulse animation on selection.
  */
@@ -39,8 +39,8 @@ export function OriginalTextPanel({
 
     const highlightClasses =
       activeFinding.label === "confirmed"
-        ? "bg-emerald-200/90 text-emerald-950 border-b-2 border-emerald-700 underline decoration-emerald-800 decoration-2 underline-offset-4"
-        : "bg-amber-200/90 text-amber-950 border-b-2 border-amber-700 underline decoration-amber-800 decoration-dashed decoration-2 underline-offset-4";
+        ? "bg-emerald-200/95 text-emerald-950 border-b-2 border-emerald-700 underline decoration-emerald-800 decoration-2 underline-offset-4 dark:bg-emerald-400/35 dark:text-emerald-100 dark:border-emerald-300 dark:decoration-emerald-300"
+        : "bg-amber-200/95 text-amber-950 border-b-2 border-amber-700 underline decoration-amber-800 decoration-dashed decoration-2 underline-offset-4 dark:bg-amber-400/35 dark:text-amber-100 dark:border-amber-300 dark:decoration-amber-300";
 
     content = (
       <>
@@ -60,24 +60,24 @@ export function OriginalTextPanel({
   return (
     <section
       aria-label="Original request with highlights"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)] lg:sticky lg:top-24"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)] transition-colors duration-300 xl:max-h-[calc(100vh-11rem)] xl:overflow-y-auto dark:border-slate-700/80 dark:bg-[#101924]"
     >
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-slate-900">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
           Original request
         </h2>
         {canHighlight ? (
           <button
             type="button"
             onClick={onClearHighlight}
-            className="inline-flex min-h-[32px] items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-indigo-600 transition-colors hover:bg-indigo-50 hover:text-indigo-700"
+            className="inline-flex min-h-[30px] items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-teal-700 transition-colors hover:bg-teal-50 hover:text-teal-800 dark:text-teal-300 dark:hover:bg-teal-500/20"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Clear highlight</span>
           </button>
         ) : (
-          <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-            <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+            <MousePointerClick className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" aria-hidden="true" />
             <span className="hidden sm:inline">Select a finding to highlight</span>
           </span>
         )}
@@ -85,22 +85,22 @@ export function OriginalTextPanel({
 
       <div
         aria-live="polite"
-        className="whitespace-pre-wrap break-words rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 text-[15px] leading-8 text-slate-800"
+        className="whitespace-pre-wrap break-words rounded-xl border border-slate-200/90 bg-slate-50/80 p-4 text-[15px] leading-8 text-slate-800 dark:border-slate-700/70 dark:bg-[#090f16]/75 dark:text-slate-100"
       >
         {content}
       </div>
 
       {canHighlight && activeFinding && (
-        <p className="mt-3 text-xs text-slate-600">
+        <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">
           Highlighting{" "}
-          <span className="font-semibold capitalize text-slate-900">
+          <span className="font-semibold capitalize text-slate-900 dark:text-white">
             {activeFinding.label}
           </span>{" "}
           evidence for{" "}
-          <span className="font-semibold capitalize text-slate-900">
+          <span className="font-semibold capitalize text-slate-900 dark:text-white">
             {activeFinding.topic}
           </span>{" "}
-          <span className="text-slate-500">
+          <span className="text-slate-500 dark:text-slate-400">
             (chars {activeFinding.start} to {activeFinding.end})
           </span>
           .

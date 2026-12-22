@@ -3,36 +3,20 @@ export function AnalysisSkeleton() {
     <div
       aria-busy="true"
       aria-label="Analysing request"
-      className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8"
+      className="mx-auto max-w-[1440px] space-y-4 px-4 py-5 sm:px-6 lg:px-8"
     >
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-24 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
-          >
-            <div className="h-3 w-20 rounded bg-slate-200" />
-            <div className="mt-3 h-7 w-12 rounded bg-slate-200" />
-          </div>
-        ))}
-      </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="h-4 w-36 rounded bg-slate-200" />
-          <div className="mt-4 space-y-2.5">
-            <div className="h-3.5 w-full rounded bg-slate-100" />
-            <div className="h-3.5 w-5/6 rounded bg-slate-100" />
-            <div className="h-3.5 w-4/6 rounded bg-slate-100" />
-          </div>
-        </div>
-        <div className="space-y-3">
+      <div className="h-14 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-700/80 dark:bg-[#101924]" />
+      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-12">
+        <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 xl:col-span-4 dark:border-slate-700/80 dark:bg-[#101924]" />
+        <div className="space-y-2.5 xl:col-span-4">
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-24 animate-pulse rounded-2xl border border-slate-200 bg-white p-4"
+              className="h-24 animate-pulse rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700/80 dark:bg-[#101924]"
             />
           ))}
         </div>
+        <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-2 xl:col-span-4 dark:border-slate-700/80 dark:bg-[#101924]" />
       </div>
     </div>
   );

@@ -135,14 +135,14 @@ export default function SavedBriefPage() {
     <div className="flex min-h-screen flex-col">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6 lg:px-8">
         {isWakingUp && (
           <div
             aria-live="polite"
-            className="mb-6 flex items-center gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-medium text-indigo-900"
+            className="mb-6 flex items-center gap-2.5 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-medium text-teal-900 dark:border-teal-500/40 dark:bg-teal-500/15 dark:text-teal-200"
           >
             <Loader2
-              className="h-4 w-4 shrink-0 animate-spin text-indigo-600"
+              className="h-4 w-4 shrink-0 animate-spin text-teal-600 dark:text-teal-400"
               aria-hidden="true"
             />
             <span>
@@ -157,19 +157,21 @@ export default function SavedBriefPage() {
         {!loading && deleted && (
           <section
             aria-live="polite"
-            className="mx-auto max-w-lg rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-[var(--shadow-card)]"
+            className="mx-auto max-w-lg rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-[var(--shadow-card)] dark:border-emerald-500/40 dark:bg-[#101924]"
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
               <Check className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">Brief deleted</h1>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+              Brief deleted
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
               This saved brief and all associated findings and questions have
               been permanently removed.
             </p>
             <Link
               href="/"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              className="btn-gradient mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to BriefReady</span>
@@ -180,19 +182,21 @@ export default function SavedBriefPage() {
         {!loading && !deleted && notFound && (
           <section
             aria-live="polite"
-            className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-[var(--shadow-card)]"
+            className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-[var(--shadow-card)] dark:border-slate-700/80 dark:bg-[#101924]"
           >
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               <FileX2 className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="text-xl font-bold text-slate-900">Brief not found</h1>
-            <p className="mt-2 text-sm leading-6 text-slate-600">
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">
+              Brief not found
+            </h1>
+            <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
               This link may be invalid, expired, or the brief may have been
               deleted.
             </p>
             <Link
               href="/"
-              className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+              className="btn-gradient mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Go home</span>
@@ -204,17 +208,17 @@ export default function SavedBriefPage() {
           <section
             role="alert"
             aria-live="polite"
-            className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-rose-900"
+            className="mx-auto max-w-lg rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200"
           >
             <AlertCircle
-              className="mx-auto mb-3 h-7 w-7 text-rose-600"
+              className="mx-auto mb-3 h-7 w-7 text-rose-600 dark:text-rose-400"
               aria-hidden="true"
             />
             <p className="text-sm font-medium">{error}</p>
             <button
               type="button"
               onClick={() => void loadBrief()}
-              className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+              className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-300 bg-white px-4 py-2 text-xs font-semibold text-rose-800 hover:bg-rose-100 dark:border-rose-500/50 dark:bg-slate-800 dark:text-rose-200 dark:hover:bg-slate-700"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Retry</span>
@@ -224,20 +228,20 @@ export default function SavedBriefPage() {
 
         {!loading && !deleted && saved && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6 dark:border-slate-700/80 dark:bg-[#101924]">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                  <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
                     Saved brief
                   </h1>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                     Anyone with this private link can view this brief.
                   </p>
                 </div>
 
                 <Link
                   href="/"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Analyse new request</span>
@@ -251,16 +255,16 @@ export default function SavedBriefPage() {
                   aria-label="Private share link"
                   value={shareUrl}
                   onFocus={(e) => e.currentTarget.select()}
-                  className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700"
+                  className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-[#090f16] dark:text-slate-200"
                 />
                 <button
                   type="button"
                   onClick={() => void handleCopyShareLink()}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                 >
                   {linkCopied ? (
                     <Check
-                      className="h-3.5 w-3.5 text-emerald-600"
+                      className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400"
                       aria-hidden="true"
                     />
                   ) : (
@@ -270,7 +274,7 @@ export default function SavedBriefPage() {
                 </button>
               </div>
 
-              <p className="mt-3 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs text-amber-900">
+              <p className="mt-3 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
                 Saving changes as a new version is coming soon. Edits made here
                 apply only to your current Copy or Export.
               </p>
@@ -294,7 +298,7 @@ export default function SavedBriefPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmingDelete(true)}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs font-semibold text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-50"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-700 transition-colors hover:border-rose-300 hover:bg-rose-50 dark:border-rose-500/40 dark:bg-slate-800 dark:text-rose-300 dark:hover:bg-rose-500/20"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Delete this brief</span>

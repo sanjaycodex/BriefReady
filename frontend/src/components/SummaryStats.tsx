@@ -15,29 +15,26 @@ export const SummaryStats = forwardRef<HTMLDivElement, SummaryStatsProps>(
       {
         label: "Confirmed",
         count: confirmedCount,
-        note: "Backed by explicit details",
         icon: CheckCircle2,
-        iconWrap: "bg-emerald-50 text-emerald-600",
-        countClass: "text-emerald-700",
-        borderClass: "border-emerald-200/80",
+        iconWrap: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white",
+        countClass: "text-emerald-700 dark:text-emerald-300",
+        borderClass: "border-emerald-200 bg-emerald-50/60 dark:border-emerald-500/35 dark:bg-emerald-500/10",
       },
       {
         label: "Unclear",
         count: unclearCount,
-        note: "Needs clarification",
         icon: AlertTriangle,
-        iconWrap: "bg-amber-50 text-amber-600",
-        countClass: "text-amber-700",
-        borderClass: "border-amber-200/80",
+        iconWrap: "bg-gradient-to-br from-amber-500 to-orange-500 text-white",
+        countClass: "text-amber-700 dark:text-amber-300",
+        borderClass: "border-amber-200 bg-amber-50/60 dark:border-amber-500/35 dark:bg-amber-500/10",
       },
       {
         label: "Missing",
         count: missingCount,
-        note: "Not stated in request",
         icon: HelpCircle,
-        iconWrap: "bg-rose-50 text-rose-600",
-        countClass: "text-rose-700",
-        borderClass: "border-rose-200/80",
+        iconWrap: "bg-gradient-to-br from-rose-500 to-pink-600 text-white",
+        countClass: "text-rose-700 dark:text-rose-300",
+        borderClass: "border-rose-200 bg-rose-50/60 dark:border-rose-500/35 dark:bg-rose-500/10",
       },
     ];
 
@@ -45,60 +42,40 @@ export const SummaryStats = forwardRef<HTMLDivElement, SummaryStatsProps>(
       <div
         ref={ref}
         tabIndex={-1}
-        className="space-y-3 rounded-2xl focus:outline-none"
+        className="flex flex-wrap items-center gap-3 focus:outline-none"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p aria-live="polite" className="text-sm font-medium text-slate-700">
-            <span className="sr-only">
-              Analysis complete: {confirmedCount} confirmed, {unclearCount}{" "}
-              unclear, {missingCount} missing.{" "}
-            </span>
-            <span className="font-semibold text-slate-900">
-              {confirmedCount} {confirmedCount === 1 ? "detail" : "details"}{" "}
-              confirmed
-            </span>
-            ,{" "}
-            <span className="font-semibold text-slate-900">
-              {unclearCount} need clarification
-            </span>
-            ,{" "}
-            <span className="font-semibold text-slate-900">
-              {missingCount} {missingCount === 1 ? "decision is" : "decisions are"}{" "}
-              missing
-            </span>
-            .
-          </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {cards.map(({ label, count, icon: Icon, iconWrap, countClass, borderClass }) => (
+            <div
+              key={label}
+              className={`inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 shadow-xs transition-transform duration-200 hover:-translate-y-0.5 ${borderClass}`}
+            >
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg shadow-xs ${iconWrap}`}
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span className={`text-base font-bold leading-none tabular-nums ${countClass}`}>
+                {count}
+              </span>
+              <span className="text-xs font-semibold text-slate-800 dark:text-slate-100">
+                {label}
+              </span>
+            </div>
+          ))}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          {cards.map(
-            ({ label, count, note, icon: Icon, iconWrap, countClass, borderClass }) => (
-              <div
-                key={label}
-                className={`flex items-center gap-3.5 rounded-2xl border bg-white p-4 shadow-[var(--shadow-card)] ${borderClass}`}
-              >
-                <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconWrap}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-baseline gap-2">
-                    <span
-                      className={`text-2xl font-bold leading-none tabular-nums ${countClass}`}
-                    >
-                      {count}
-                    </span>
-                    <span className="text-sm font-semibold text-slate-900">
-                      {label}
-                    </span>
-                  </div>
-                  <p className="mt-1 truncate text-xs text-slate-500">{note}</p>
-                </div>
-              </div>
-            ),
-          )}
-        </div>
+        <p aria-live="polite" className="text-xs font-medium text-slate-600 dark:text-slate-300">
+          <span className="sr-only">
+            Analysis complete: {confirmedCount} confirmed, {unclearCount}{" "}
+            unclear, {missingCount} missing.{" "}
+          </span>
+          <span className="hidden xl:inline">
+            {confirmedCount} {confirmedCount === 1 ? "detail" : "details"}{" "}
+            confirmed, {unclearCount} need clarification, {missingCount}{" "}
+            {missingCount === 1 ? "decision is" : "decisions are"} missing.
+          </span>
+        </p>
       </div>
     );
   },

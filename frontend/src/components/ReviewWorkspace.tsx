@@ -103,65 +103,70 @@ export function ReviewWorkspace({
   const missingCount = findings.filter((f) => f.label === "missing").length;
 
   return (
-    <div className="animate-fade-in space-y-6">
-      <SummaryStats
-        ref={summaryRef}
-        confirmedCount={confirmedCount}
-        unclearCount={unclearCount}
-        missingCount={missingCount}
-      />
+    <div className="animate-fade-in space-y-4">
+      {/* Combined sticky summary + action toolbar */}
+      <div className="sticky top-14 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white/90 px-4 py-2.5 shadow-[var(--shadow-card)] backdrop-blur-lg transition-colors duration-300 dark:border-slate-700/80 dark:bg-[#101924]/90">
+        <SummaryStats
+          ref={summaryRef}
+          confirmedCount={confirmedCount}
+          unclearCount={unclearCount}
+          missingCount={missingCount}
+        />
 
-      {/* Sticky action toolbar */}
-      <div className="sticky top-16 z-30 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-3 shadow-[var(--shadow-card)] backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => void handleCopyMarkdown()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-700"
           >
-            <FileCode2 className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <FileCode2 className="h-4 w-4 text-teal-600 dark:text-teal-400" aria-hidden="true" />
             <span>Copy Markdown</span>
           </button>
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-sky-500/60 dark:hover:bg-slate-700"
           >
-            <Download className="h-4 w-4 text-slate-500" aria-hidden="true" />
+            <Download className="h-4 w-4 text-sky-600 dark:text-sky-400" aria-hidden="true" />
             <span>Download .md</span>
           </button>
+          {toolbarActions}
+        </div>
+      </div>
+
+      {/* 3-column desktop dashboard layout so everything is visible without endless scrolling */}
+      <div className="grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-12">
+        <div className="xl:col-span-4">
+          <OriginalTextPanel
+            originalText={originalText}
+            activeFinding={activeFinding}
+            onClearHighlight={() => setActiveFindingId(null)}
+          />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">{toolbarActions}</div>
-      </div>
+        <div className="xl:col-span-4">
+          <FindingsPanel
+            findings={findings}
+            activeFindingId={activeFindingId}
+            onToggleFinding={handleToggleFinding}
+          />
+        </div>
 
-      {/* Two-column evidence & findings layout */}
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <OriginalTextPanel
-          originalText={originalText}
-          activeFinding={activeFinding}
-          onClearHighlight={() => setActiveFindingId(null)}
-        />
-        <FindingsPanel
-          findings={findings}
-          activeFindingId={activeFindingId}
-          onToggleFinding={handleToggleFinding}
-        />
+        <div className="lg:col-span-2 xl:col-span-4">
+          <WorkspaceTabs
+            briefText={briefText}
+            checklistText={checklistText}
+            questions={questions}
+            generatedBrief={generatedBrief}
+            generatedChecklist={generatedChecklist}
+            generatedQuestions={generatedQuestions}
+            onBriefChange={onBriefChange}
+            onChecklistChange={onChecklistChange}
+            onQuestionsChange={onQuestionsChange}
+            onCopied={(msg) => onNotify("success", msg)}
+          />
+        </div>
       </div>
-
-      {/* Tabbed editable workspace */}
-      <WorkspaceTabs
-        briefText={briefText}
-        checklistText={checklistText}
-        questions={questions}
-        generatedBrief={generatedBrief}
-        generatedChecklist={generatedChecklist}
-        generatedQuestions={generatedQuestions}
-        onBriefChange={onBriefChange}
-        onChecklistChange={onChecklistChange}
-        onQuestionsChange={onQuestionsChange}
-        onCopied={(msg) => onNotify("success", msg)}
-      />
     </div>
   );
 }

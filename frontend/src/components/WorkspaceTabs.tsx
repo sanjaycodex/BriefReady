@@ -100,13 +100,13 @@ export function WorkspaceTabs({
   return (
     <section
       aria-label="Draft workspace"
-      className="rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)]"
+      className="flex flex-col rounded-2xl border border-slate-200 bg-white shadow-[var(--shadow-card)] transition-colors duration-300 xl:max-h-[calc(100vh-11rem)] dark:border-slate-700/80 dark:bg-[#101924]"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-3.5 py-2.5 dark:border-slate-700/80">
         <div
           role="tablist"
           aria-label="Workspace panels"
-          className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1"
+          className="inline-flex flex-wrap gap-0.5 rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-[#090f16]/80"
         >
           {tabs.map((tab) => {
             const selected = activeTab === tab.id;
@@ -119,10 +119,10 @@ export function WorkspaceTabs({
                 aria-selected={selected}
                 aria-controls={`panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors sm:min-h-[34px] ${
+                className={`min-h-[32px] rounded-md px-2.5 py-1 text-xs font-semibold transition-all ${
                   selected
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-slate-900 shadow-xs dark:bg-teal-600 dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                 }`}
               >
                 {tab.label}
@@ -131,26 +131,25 @@ export function WorkspaceTabs({
           })}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {isDirty && (
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 sm:min-h-[34px]"
+              className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Reset to generated version</span>
-              <span className="sm:hidden">Reset</span>
+              <span>Reset</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => void handleCopy()}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50 sm:min-h-[34px]"
+            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:border-teal-300 hover:bg-teal-50/70 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-teal-500/60 dark:hover:bg-slate-700"
           >
             {copiedTab === activeTab ? (
               <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
                 <span>Copied</span>
               </>
             ) : (
@@ -163,15 +162,15 @@ export function WorkspaceTabs({
         </div>
       </div>
 
-      <div className="p-4 sm:p-6">
+      <div className="overflow-y-auto p-3.5 sm:p-4">
         {activeTab === "brief" && (
           <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief">
             <label
               htmlFor="editable-brief"
-              className="mb-2.5 block text-xs text-slate-600"
+              className="mb-2.5 block text-xs text-slate-600 dark:text-slate-300"
             >
               Built strictly from{" "}
-              <span className="font-semibold text-slate-900">Confirmed</span>{" "}
+              <span className="font-semibold text-slate-900 dark:text-white">Confirmed</span>{" "}
               findings. Unresolved fields stay “To be confirmed”. Editable before
               copying or exporting.
             </label>
@@ -181,7 +180,7 @@ export function WorkspaceTabs({
               value={briefText}
               onChange={(e) => onBriefChange(e.target.value)}
               rows={12}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-[15px] leading-7 text-slate-900 transition-colors focus:border-indigo-500 focus:bg-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-[14px] leading-7 text-slate-900 transition-colors focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-[#090f16]/75 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-[#090f16]"
             />
           </div>
         )}
@@ -194,7 +193,7 @@ export function WorkspaceTabs({
           >
             <label
               htmlFor="editable-checklist"
-              className="mb-2.5 block text-xs text-slate-600"
+              className="mb-2.5 block text-xs text-slate-600 dark:text-slate-300"
             >
               Deliverables checklist using Confirmed findings only. Editable
               before copying or exporting.
@@ -205,7 +204,7 @@ export function WorkspaceTabs({
               value={checklistText}
               onChange={(e) => onChecklistChange(e.target.value)}
               rows={12}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-[15px] leading-7 text-slate-900 transition-colors focus:border-indigo-500 focus:bg-white"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-[14px] leading-7 text-slate-900 transition-colors focus:border-teal-500 focus:bg-white dark:border-slate-700 dark:bg-[#090f16]/75 dark:text-slate-100 dark:focus:border-teal-400 dark:focus:bg-[#090f16]"
             />
           </div>
         )}
@@ -215,18 +214,18 @@ export function WorkspaceTabs({
             role="tabpanel"
             id="panel-questions"
             aria-labelledby="tab-questions"
-            className="space-y-4"
+            className="space-y-3"
           >
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               Ranked so the biggest scoping blockers come first. Edit any
               question before copying to send to your client.
             </p>
             {questions.length === 0 ? (
-              <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+              <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200">
                 No clarification questions — every topic is Confirmed.
               </p>
             ) : (
-              <ol className="space-y-3">
+              <ol className="space-y-2.5">
                 {questions.map((question, idx) => (
                   <QuestionCard
                     key={question.id}

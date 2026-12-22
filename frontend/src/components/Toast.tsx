@@ -32,27 +32,27 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       {toast && (
         <div
           role={toast.variant === "error" ? "alert" : "status"}
-          className={`pointer-events-auto animate-fade-in flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-[var(--shadow-elevated)] ${
+          className={`pointer-events-auto animate-fade-in flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-[var(--shadow-elevated)] backdrop-blur-md ${
             toast.variant === "success"
-              ? "border-emerald-200 bg-white text-emerald-900"
+              ? "border-emerald-200 bg-white/95 text-emerald-900 dark:border-emerald-500/40 dark:bg-[#101924]/95 dark:text-emerald-200"
               : toast.variant === "error"
-                ? "border-rose-200 bg-white text-rose-900"
-                : "border-indigo-200 bg-white text-slate-900"
+                ? "border-rose-200 bg-white/95 text-rose-900 dark:border-rose-500/40 dark:bg-[#101924]/95 dark:text-rose-200"
+                : "border-teal-200 bg-white/95 text-slate-900 dark:border-teal-500/40 dark:bg-[#101924]/95 dark:text-teal-100"
           }`}
         >
           {toast.variant === "success" ? (
             <CheckCircle2
-              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+              className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
               aria-hidden="true"
             />
           ) : toast.variant === "error" ? (
             <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-rose-600"
+              className="mt-0.5 h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400"
               aria-hidden="true"
             />
           ) : (
             <Info
-              className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600"
+              className="mt-0.5 h-4 w-4 shrink-0 text-teal-600 dark:text-teal-400"
               aria-hidden="true"
             />
           )}
@@ -61,7 +61,7 @@ export function Toast({ toast, onDismiss }: ToastProps) {
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notification"
-            className="rounded p-0.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            className="rounded p-0.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

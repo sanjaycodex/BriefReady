@@ -33,28 +33,31 @@ export function FindingsPanel({
     { id: "missing", label: "Missing", count: counts.missing },
   ];
 
-  // Order Confirmed -> Unclear -> Missing when viewing All
   const order: Record<FindingLabel, number> = {
     confirmed: 0,
     unclear: 1,
     missing: 2,
   };
 
-  const visibleFindings = (
+  const visibleFindings =
     filter === "all"
       ? [...findings].sort((a, b) => order[a.label] - order[b.label])
-      : findings.filter((f) => f.label === filter)
-  );
+      : findings.filter((f) => f.label === filter);
 
   return (
-    <section aria-label="Extracted findings" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-slate-900">Findings</h2>
+    <section
+      aria-label="Extracted findings"
+      className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-[var(--shadow-card)] transition-colors duration-300 xl:max-h-[calc(100vh-11rem)] dark:border-slate-700/80 dark:bg-[#101924]"
+    >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          Findings
+        </h2>
 
         <div
           role="tablist"
           aria-label="Filter findings"
-          className="inline-flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-slate-100/80 p-1"
+          className="inline-flex flex-wrap gap-0.5 rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-700 dark:bg-[#090f16]/80"
         >
           {tabs.map((tab) => {
             const selected = filter === tab.id;
@@ -65,18 +68,18 @@ export function FindingsPanel({
                 type="button"
                 aria-selected={selected}
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[30px] items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold transition-all ${
                   selected
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-slate-900 shadow-xs dark:bg-teal-600 dark:text-white"
+                    : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none tabular-nums ${
                     selected
-                      ? "bg-indigo-50 text-indigo-700"
-                      : "bg-slate-200/80 text-slate-600"
+                      ? "bg-teal-50 text-teal-700 dark:bg-white/20 dark:text-white"
+                      : "bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
                   }`}
                 >
                   {tab.count}
@@ -88,11 +91,11 @@ export function FindingsPanel({
       </div>
 
       {visibleFindings.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-[#090f16]/40 dark:text-slate-400">
           No {filter} findings for this request.
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2 overflow-y-auto pr-1">
           {visibleFindings.map((finding) => (
             <FindingCard
               key={finding.id}

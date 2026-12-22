@@ -69,7 +69,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs"
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onCancel();
       }}
@@ -80,22 +80,22 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-desc"
-        className="animate-fade-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-elevated)]"
+        className="animate-fade-in w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-[var(--shadow-elevated)] dark:border-slate-700 dark:bg-[#101924]"
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
             <h2
               id="confirm-dialog-title"
-              className="text-base font-semibold text-slate-900"
+              className="text-base font-semibold text-slate-900 dark:text-white"
             >
               {title}
             </h2>
             <p
               id="confirm-dialog-desc"
-              className="mt-1.5 text-sm leading-6 text-slate-600"
+              className="mt-1.5 text-sm leading-6 text-slate-600 dark:text-slate-300"
             >
               {description}
             </p>
@@ -108,7 +108,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60 sm:min-h-[40px]"
+            className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60 sm:min-h-[40px] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Cancel
           </button>

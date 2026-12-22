@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 // Replace with your published GitHub repository URL before submitting
 const GITHUB_REPO_URL = "https://github.com/your-org/briefready";
@@ -23,34 +24,41 @@ function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-lg transition-colors duration-300 dark:border-slate-800/80 dark:bg-[#090f16]/80">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-lg text-slate-900 transition-opacity hover:opacity-85"
+            className="group flex shrink-0 items-center gap-2.5 rounded-lg text-slate-900 transition-opacity hover:opacity-90 dark:text-white"
           >
-            <LogoMark className="h-8 w-8 shrink-0" />
-            <span className="text-lg font-bold tracking-tight">BriefReady</span>
+            <span className="rounded-xl p-0.5 transition-transform duration-200 group-hover:scale-105">
+              <LogoMark className="h-8 w-8 shrink-0" />
+            </span>
+            <span className="text-lg font-bold tracking-tight">
+              Brief<span className="text-gradient-brand">Ready</span>
+            </span>
           </Link>
           <span
             aria-hidden="true"
-            className="hidden h-4 w-px bg-slate-200 md:inline-block"
+            className="hidden h-4 w-px bg-slate-200 dark:bg-slate-700 md:inline-block"
           />
-          <p className="hidden truncate text-xs font-medium text-slate-500 md:block">
+          <p className="hidden truncate text-xs font-medium text-slate-500 dark:text-slate-400 md:block">
             Evidence-backed scope review
           </p>
         </div>
 
-        <a
-          href={GITHUB_REPO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[38px] shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
-        >
-          <GitHubIcon className="h-4 w-4" />
-          <span>GitHub</span>
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300 hover:bg-teal-50/70 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-teal-500/60 dark:hover:bg-slate-800 dark:hover:text-white"
+          >
+            <GitHubIcon className="h-4 w-4" />
+            <span>GitHub</span>
+          </a>
+        </div>
       </div>
     </header>
   );
