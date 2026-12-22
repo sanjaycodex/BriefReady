@@ -67,6 +67,9 @@ function extractDatesWithChrono(text: string): CandidateMatch[] {
 
   for (const parsed of results) {
     const quote = parsed.text;
+    if (/^24\s*[\/x]\s*7$/i.test(quote.trim())) {
+      continue;
+    }
     const start = parsed.index;
     const end = start + quote.length;
 

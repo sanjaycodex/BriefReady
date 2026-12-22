@@ -371,9 +371,9 @@ export const TOPIC_LEXICONS: Record<Topic, TopicLexicon> = {
     ],
     vague: [
       {
-        pattern: /\b(?:when\s+it\s+(?:looks|feels)\s+(?:good|right|ready|great)|ready\s+to\s+go)\b/i,
+        pattern: /\b(?:(?:done\s+)?when\s+it\s+(?:looks|feels)\s+(?:good|right|ready|great)|ready\s+to\s+go)\b/i,
         reason: "Completion criteria are subjective and need measurable acceptance conditions.",
-        specificity: 2,
+        specificity: 4,
       },
     ],
     mentions: [

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
+import { ProjectSummaryButton } from "@/components/ProjectSummaryButton";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 // Replace with your published GitHub repository URL before submitting
@@ -48,6 +49,7 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ProjectSummaryButton />
           <ThemeToggle />
           <a
             href={GITHUB_REPO_URL}
